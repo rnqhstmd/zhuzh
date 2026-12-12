@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#533afd">
+  <title>zhuzh — 디자인의 기획부터 제작과 개선까지</title>
+  <meta name="description" content="브랜드·그래픽·UX/UI·영상의 기획, 제작, 개선과 품질 검토를 지원하는 디자인 워크플로. Claude Code와 Codex에서 zhuzh를 사용하세요.">
+  <link rel="canonical" href="https://rnqhstmd.github.io/zhuzh/">
+  <meta property="og:title" content="zhuzh — 디자인의 기획부터 제작과 개선까지">
+  <meta property="og:description" content="브랜드·그래픽·UX/UI·영상의 기획, 제작, 개선과 품질 검토를 지원하는 디자인 워크플로.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://rnqhstmd.github.io/zhuzh/">
+  <meta property="og:image" content="https://rnqhstmd.github.io/zhuzh/assets/redesign-after-light.png">
+  <meta property="og:image:width" content="1260">
+  <meta property="og:image:height" content="1038">
+  <meta property="og:image:alt" content="zhuzh 개선 예시: 흰 바탕에 조회 조건과 신청 목록을 배치한 수강 신청 현황 화면">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23533afd'/%3E%3C/svg%3E">
+  <!-- Fonts enhance the system fallback without blocking the page or its controls. -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" crossorigin onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <style>
+    :root {
+      color-scheme: light;
+      --primary: #533afd;
+      --primary-deep: #4434d4;
+      --primary-press: #2e2b8c;
+      --brand-dark: #1c1e54;
+      --ink: #0d253d;
+      --ink-secondary: #273951;
+      --ink-muted: #64748d;
+      --canvas: #ffffff;
+      --canvas-soft: #f6f9fc;
+      --hairline: #e3e8ee;
+      --radius-xs: 4px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --radius-pill: 9999px;
+      --font: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', system-ui, sans-serif;
+      --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+      --container: 1240px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 28px; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 16px/1.65 var(--font); font-feature-settings: "ss01"; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, figure, blockquote, ul, ol, dl, dd { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    h1, h2, h3 { font-weight: 300; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img, svg { display: block; max-width: 100%; }
+    img { height: auto; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid transparent; outline-offset: 3px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--primary); border-radius: var(--radius-xs); }
+    .container { width: min(calc(100% - 64px), var(--container)); margin-inline: auto; }
+    .skip-link { position: absolute; z-index: 10; left: 20px; top: -100px; padding: 12px 20px; background: var(--ink); color: white; border-radius: var(--radius-sm); }
+    .skip-link:focus { top: 12px; }
+    .site-header { border-bottom: 1px solid var(--hairline); }
+    .header-inner { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .wordmark { font-size: 24px; letter-spacing: -.045em; line-height: 1.2; white-space: nowrap; }
+    .wordmark span { color: var(--primary); }
+    .nav { display: flex; align-items: center; gap: 30px; }
+    .nav a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 14px; }
+    .nav .nav-install { color: var(--primary); }
+    .arrow { width: 16px; height: 16px; flex: 0 0 auto; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 48px; padding: 12px 22px; border: 1px solid transparent; border-radius: var(--radius-pill); font-weight: 400; font-size: 15px; line-height: 1.4; transition: transform 140ms ease-out; }
+    .button:active { transform: scale(.97); }
+    .button-primary { background: var(--primary); color: white; }
+    .button-secondary { border-color: var(--hairline); background: var(--canvas); }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--primary); font-size: 14px; }
+    .hero { padding: 92px 0 72px; }
+    .hero-grid { display: grid; grid-template-columns: .86fr 1.14fr; align-items: center; gap: 52px; }
+    .hero-copy { padding-bottom: 28px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--ink-secondary); font-size: 13px; line-height: 1.4; letter-spacing: .02em; }
+    .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+    h1 { margin-top: 26px; font-size: clamp(40px, 3.8vw, 58px); line-height: 1.2; letter-spacing: -.055em; }
+    .hero-description { max-width: 400px; margin-top: 26px; color: var(--ink-secondary); font-size: 17px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
+    .case-preview { min-width: 0; }
+    .preview-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--hairline); font-size: 12px; }
+    .preview-heading span { color: var(--ink-muted); }
+    .preview-images { display: grid; grid-template-columns: .52fr 1fr; align-items: center; gap: 18px; padding: 22px 0 16px; }
+    .ba-card { min-width: 0; }
+    .ba-card--before { margin-top: 124px; }
+    .ba-label { display: block; margin-bottom: 10px; color: var(--ink-secondary); font-size: 11px; letter-spacing: .07em; }
+    .ba-card--after .ba-label { color: var(--primary); }
+    .image-link { display: block; border: 1px solid var(--hairline); border-radius: var(--radius-md); background: var(--canvas-soft); box-shadow: 0 12px 32px rgba(13, 37, 61, .07); }
+    .ba-img { width: 100%; border-radius: calc(var(--radius-md) - 1px); }
+    .image-note { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 12px; color: var(--ink-muted); font-size: 12px; }
+    .image-note a { color: var(--ink-secondary); padding-block: 4px; text-decoration: underline; text-underline-offset: 3px; }
+    .preview-caption { margin-top: 16px; color: var(--ink-muted); font-size: 12px; }
+    .case-detail { padding: 52px 0 64px; border-top: 1px solid var(--hairline); }
+    .case-detail-grid { display: grid; grid-template-columns: .86fr 1.14fr; gap: 52px; }
+    .section-kicker { color: var(--ink-muted); font-size: 12px; letter-spacing: .03em; }
+    .case-detail h2 { max-width: 440px; margin-top: 16px; font-size: 28px; line-height: 1.4; letter-spacing: -.035em; }
+    .case-observations { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding-top: 4px; }
+    .case-observations dt { font-size: 15px; }
+    .case-observations dd { margin-top: 10px; color: var(--ink-secondary); font-size: 14px; }
+    .case-limit { margin-top: 28px; color: var(--ink-muted); font-size: 12px; }
+    .applications { padding: 88px 0 96px; background: var(--canvas-soft); }
+    .section-heading { display: grid; grid-template-columns: .86fr 1.14fr; gap: 52px; align-items: start; margin-bottom: 48px; }
+    .section-heading h2 { font-size: clamp(29px, 3vw, 40px); line-height: 1.3; letter-spacing: -.045em; }
+    .section-heading p { max-width: 480px; padding-top: 7px; color: var(--ink-secondary); font-size: 16px; line-height: 1.8; }
+    .application-list { border-top: 1px solid var(--hairline); }
+    .application-row { display: grid; grid-template-columns: .45fr .9fr 1fr; gap: 32px; align-items: start; padding: 26px 0; border-bottom: 1px solid var(--hairline); }
+    .application-row h3 { font-size: 23px; letter-spacing: -.03em; line-height: 1.4; }
+    .application-request { padding-top: 3px; font-size: 15px; }
+    .application-output { padding-top: 3px; color: var(--ink-muted); font-size: 14px; }
+    .application-output strong { margin-right: 10px; color: var(--ink-secondary); font-weight: 400; }
+    .application-note { margin-top: 22px; color: var(--ink-muted); font-size: 13px; }
+    .workflow { padding: 96px 0; }
+    .workflow-intro { max-width: 700px; margin-bottom: 48px; }
+    .workflow-intro h2 { font-size: clamp(29px, 3vw, 40px); line-height: 1.3; letter-spacing: -.045em; }
+    .workflow-intro p { margin-top: 18px; color: var(--ink-secondary); }
+    .workflow-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+    .workflow-item { min-width: 0; padding-top: 28px; border-top: 1px solid var(--ink); }
+    .workflow-item h3 { font-size: 27px; line-height: 1.35; letter-spacing: -.035em; }
+    .workflow-item > p { margin-top: 16px; color: var(--ink-secondary); font-size: 15px; }
+    .command-pair { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 8px 16px; margin-top: 24px; font-size: 12px; }
+    .command-pair dt { color: var(--ink-muted); }
+    .command-pair code { font: 12px/1.6 var(--mono); overflow-wrap: anywhere; word-break: normal; }
+    .request-example { margin-top: 24px; padding: 24px; background: var(--canvas-soft); border-radius: var(--radius-lg); font-size: 15px; line-height: 1.8; }
+    .request-example > span { display: block; margin-bottom: 10px; color: var(--ink-muted); font-size: 12px; }
+    .workflow-result { margin-top: 18px; color: var(--ink-muted); font-size: 13px; }
+    .workflow-result strong { color: var(--ink-secondary); font-weight: 400; }
+    .workflow-detail { margin-top: 38px; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+    .workflow-detail summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding-block: 16px; cursor: pointer; font-size: 14px; list-style: none; }
+    .workflow-detail summary::-webkit-details-marker { display: none; }
+    .workflow-detail summary::after { content: '+'; font-size: 20px; font-weight: 300; }
+    .workflow-detail[open] summary::after { content: '−'; }
+    .workflow-detail p { max-width: 850px; padding: 0 0 22px; color: var(--ink-secondary); font-size: 14px; line-height: 1.8; }
+    .installation { padding: 88px 0 96px; background: var(--canvas-soft); }
+    .installation-grid { display: grid; grid-template-columns: .86fr 1.14fr; gap: 52px; }
+    .installation-intro h2 { max-width: 440px; font-size: clamp(29px, 3vw, 40px); line-height: 1.3; letter-spacing: -.045em; }
+    .installation-intro p { max-width: 360px; margin-top: 20px; color: var(--ink-secondary); font-size: 15px; line-height: 1.8; }
+    .installation-intro .text-link { margin-top: 20px; }
+    .install { min-width: 0; }
+    .install-hosts { display: flex; gap: 6px; margin-bottom: 20px; }
+    .host-tab { min-height: 44px; padding: 10px 19px; background: white; border: 1px solid var(--hairline); border-radius: var(--radius-pill); color: var(--ink-secondary); font-size: 14px; }
+    .host-tab[aria-selected="true"] { background: var(--brand-dark); border-color: var(--brand-dark); color: white; }
+    .install-panel { margin-top: 20px; }
+    .install-panel + .install-panel { margin-top: 28px; }
+    .install-panel h3 { margin-bottom: 12px; font-size: 19px; }
+    .install-panel[role="tabpanel"] { margin-top: 0; }
+    .install-panel[role="tabpanel"] h3 { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+    .code-block { padding: 24px; border-radius: var(--radius-lg); background: var(--brand-dark); color: white; }
+    .code-label { color: #c8c9ed; font-size: 11px; letter-spacing: .04em; }
+    .code-lines { margin: 16px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-all; }
+    .code-lines code { font: 13px/1.9 var(--mono); }
+    .install-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 18px; }
+    .copy-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; background: white; border: 1px solid var(--hairline); border-radius: var(--radius-pill); color: var(--ink); font-size: 13px; transition: transform 140ms ease-out; }
+    .copy-button:active { transform: scale(.97); }
+    .copy-button[aria-busy="true"] { cursor: wait; }
+    .copy-status { flex: 1 1 160px; min-height: 22px; color: var(--ink-secondary); font-size: 12px; }
+    .host-instruction { margin-top: 16px; color: var(--ink-secondary); font-size: 13px; line-height: 1.8; }
+    .host-instruction code { color: var(--ink); font: 12px/1.8 var(--mono); overflow-wrap: anywhere; }
+    .copy-help { margin-top: 20px; color: var(--ink-muted); font-size: 12px; line-height: 1.8; }
+    .no-script { padding: 12px 0; color: var(--ink-secondary); font-size: 13px; }
+    .site-footer { padding: 40px 0; border-top: 1px solid var(--hairline); }
+    .footer-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+    .footer-inner .wordmark { font-size: 19px; }
+    .footer-caption { margin-top: 10px; color: var(--ink-muted); font-size: 12px; }
+    .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; font-size: 13px; }
+    .footer-links a { padding-block: 8px; }
+    @media (hover: hover) and (pointer: fine) {
+      .nav a:hover, .footer-links a:hover { color: var(--primary); }
+      .button-primary:hover { background: var(--primary-deep); }
+      .button-secondary:hover, .copy-button:hover { border-color: var(--ink-muted); }
+      .text-link:hover, .image-note a:hover { text-decoration: underline; text-underline-offset: 4px; }
+      .host-tab:not([aria-selected="true"]):hover { border-color: var(--ink-muted); }
+    }
+    @media (max-width: 1100px) {
+      .hero-grid, .case-detail-grid, .section-heading, .installation-grid { gap: 36px; }
+      .hero { padding-top: 72px; }
+      .hero-grid { grid-template-columns: .9fr 1.1fr; }
+      h1 { font-size: 44px; }
+      .hero-description { font-size: 16px; }
+      .preview-images { gap: 12px; }
+      .ba-card--before { margin-top: 76px; }
+      .workflow-grid { gap: 36px; }
+      .code-block { padding: 20px; }
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-copy { padding-bottom: 0; }
+      h1 { font-size: 54px; }
+      h1 br { display: none; }
+      .hero-description { max-width: 560px; }
+      .case-preview { max-width: 700px; }
+      .preview-images { grid-template-columns: .62fr 1fr; gap: 24px; }
+      .ba-card--before { margin-top: 90px; }
+      .case-detail-grid { grid-template-columns: 1fr; gap: 32px; }
+      .case-detail h2 { max-width: 600px; }
+      .case-observations { gap: 32px; }
+      .case-limit { margin-top: 24px; }
+      .section-heading { grid-template-columns: 1fr; gap: 20px; }
+      .section-heading p { max-width: 560px; padding-top: 0; }
+      .application-row { grid-template-columns: .48fr .9fr 1fr; gap: 20px; }
+      .workflow-grid { gap: 28px; }
+      .command-pair { grid-template-columns: 1fr; gap: 4px; }
+      .command-pair dt:not(:first-child) { margin-top: 8px; }
+      .installation-grid { grid-template-columns: 1fr; gap: 40px; }
+      .installation-intro p { max-width: 560px; }
+      .install { max-width: 700px; }
+    }
+    @media (max-width: 600px) {
+      .container { width: calc(100% - 40px); }
+      .header-inner { min-height: 76px; gap: 12px; }
+      .wordmark { font-size: 21px; }
+      .nav { gap: 18px; }
+      .nav a { font-size: 12px; }
+      .nav .nav-github { display: none; }
+      .hero { padding: 52px 0 40px; }
+      .hero-grid { gap: 42px; }
+      .eyebrow { font-size: 12px; }
+      h1 { margin-top: 22px; font-size: 40px; line-height: 1.25; }
+      h1 br { display: initial; }
+      .hero-description { margin-top: 22px; font-size: 15px; }
+      .hero-actions { margin-top: 26px; }
+      .button { min-height: 46px; padding-inline: 20px; font-size: 14px; }
+      .preview-heading { margin-bottom: 16px; font-size: 11px; }
+      .preview-images { grid-template-columns: 1fr; gap: 26px; padding-top: 4px; }
+      .ba-card--before { margin-top: 0; width: 82%; }
+      .ba-card--after { width: 100%; }
+      .ba-label { margin-bottom: 8px; }
+      .image-note { margin-top: 8px; }
+      .preview-caption { margin-top: 8px; }
+      .case-detail { padding: 36px 0 48px; }
+      .case-detail h2 { font-size: 25px; }
+      .case-observations { grid-template-columns: 1fr; gap: 24px; }
+      .case-observations dd { margin-top: 7px; }
+      .applications, .workflow, .installation { padding: 56px 0; }
+      .section-heading { margin-bottom: 32px; gap: 18px; }
+      .section-heading h2, .workflow-intro h2, .installation-intro h2 { font-size: 30px; }
+      .section-heading p, .workflow-intro p { font-size: 15px; }
+      .application-row { grid-template-columns: 1fr; gap: 8px; padding-block: 22px; }
+      .application-row h3 { font-size: 23px; }
+      .application-request, .application-output { padding-top: 0; }
+      .application-output { font-size: 13px; }
+      .workflow-intro { margin-bottom: 32px; }
+      .workflow-grid { grid-template-columns: 1fr; gap: 36px; }
+      .workflow-item { padding-top: 22px; }
+      .workflow-item h3 { font-size: 26px; }
+      .command-pair { grid-template-columns: auto 1fr; gap: 8px 14px; }
+      .command-pair dt:not(:first-child) { margin-top: 0; }
+      .request-example { margin-top: 20px; padding: 20px; font-size: 14px; }
+      .workflow-detail { margin-top: 32px; }
+      .installation-intro .text-link { margin-top: 16px; }
+      .install-hosts { gap: 8px; }
+      .host-tab { flex: 1 1 auto; padding-inline: 16px; }
+      .code-block { padding: 20px 16px; }
+      .code-lines code { font-size: 12px; }
+      .footer-inner { flex-direction: column; gap: 20px; }
+      .site-footer { padding-block: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+      .button:active, .copy-button:active { transform: none; }
+    }
+    @media (forced-colors: active) {
+      .host-tab[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -4px; }
+      .image-link { border-color: CanvasText; }
+    }
+    @media print {
+      .site-header, .hero-actions, .install-hosts, .copy-button, .site-footer { display: none !important; }
+      .hero, .applications, .workflow, .installation { padding-block: 24px; }
+      .container { width: 100%; }
+      .install-panel[hidden] { display: block !important; }
+      .install-panel[role="tabpanel"] h3 { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
+      .code-block { border: 1px solid #aaa; color: black; background: white; }
+      .code-label { color: black; }
+      .workflow-detail p { display: block; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="#main" aria-label="zhuzh 처음으로">zhuzh</a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="#work">개선 예시</a>
+      <a href="#workflow">사용 방법</a>
+      <a class="nav-github" href="https://github.com/rnqhstmd/zhuzh" target="_blank" rel="noopener" aria-label="GitHub 저장소 (새 탭)">GitHub<svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      <a class="nav-install" href="#install">설치하기<svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Claude Code · Codex 플러그인</p>
+        <h1 id="hero-heading">디자인을 기획하고,<br>만들고, 개선합니다.</h1>
+        <p class="hero-description">브랜드·그래픽·UX/UI·영상의 기획, 제작, 개선과 품질 검토를 지원하는 디자인 워크플로.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#install">zhuzh 설치하기<svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></a>
+          <a class="button button-secondary" href="#workflow">사용 방법 보기</a>
+        </div>
+      </div>
+      <!-- Fictional example: see assets/redesign-case.json and examples/case/. BEFORE is dark green; AFTER is the light redesign. -->
+      <figure id="work" class="case-preview" aria-labelledby="case-preview-title" aria-describedby="case-preview-caption">
+        <figcaption class="preview-heading" id="case-preview-title">수강 신청 현황 화면<span>UX/UI · 가상 데이터로 만든 예시</span></figcaption>
+        <div class="preview-images">
+          <div class="ba-card ba-card--before">
+            <span class="ba-label">BEFORE</span>
+            <a class="image-link" href="assets/redesign-before-dark.png" target="_blank" rel="noopener" aria-label="개편 전 초록색 다크 신청 현황 화면 원본 보기 (새 탭)">
+              <img class="ba-img" src="assets/redesign-before-dark.png" width="1240" height="1000" alt="개편 전 수강 신청 현황 화면 — 상태 요약 카드와 점검 안내가 있는 초록색 다크 대시보드">
+            </a>
+            <p class="image-note">기존 화면 · 다크<a href="assets/redesign-before-dark.png" target="_blank" rel="noopener" aria-label="개편 전 초록색 다크 화면 원본 보기 (새 탭)">원본 보기 ↗</a></p>
+          </div>
+          <div class="ba-card ba-card--after">
+            <span class="ba-label">AFTER</span>
+            <a class="image-link" href="assets/redesign-after-light.png" target="_blank" rel="noopener" aria-label="개편 후 흰 바탕 신청 현황 개선 시안 원본 보기 (새 탭)">
+              <img class="ba-img" src="assets/redesign-after-light.png" width="1240" height="940" fetchpriority="high" alt="개편 후 수강 신청 현황 화면 — 조회 조건과 목록 테이블을 구분한 흰 바탕의 개선 시안">
+            </a>
+            <p class="image-note">개선 시안 · 라이트<a href="assets/redesign-after-light.png" target="_blank" rel="noopener" aria-label="개편 후 흰 바탕 개선 시안 원본 보기 (새 탭)">원본 보기 ↗</a></p>
+          </div>
+        </div>
+        <p class="preview-caption" id="case-preview-caption">가상의 수강 신청 현황 화면을 개선한 예시입니다. 이미지를 선택하면 원본을 볼 수 있습니다.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="case-detail" aria-labelledby="case-heading">
+    <div class="container">
+      <div class="case-detail-grid">
+        <div>
+          <p class="section-kicker">이 사례에서 바뀐 점</p>
+          <h2 id="case-heading">조회 조건과 진행 목록을<br>밝은 화면 안에 정리합니다.</h2>
+        </div>
+        <dl class="case-observations">
+          <div><dt>밝은 바탕과 구분된 영역</dt><dd>흰 바탕에 조회 조건을 연한 배경으로 묶고, 진행 목록을 그 아래에 배치했습니다.</dd></div>
+          <div><dt>정돈된 목록 정보</dt><dd>신청일·신청 번호·과정 등의 정보를 열로 정렬하고, 각 신청의 진행 단계를 배지로 표시했습니다.</dd></div>
+        </dl>
+      </div>
+      <p class="case-limit">가상 데이터로 만든 예시이며, 실제 프로젝트의 품질이나 사용성 향상을 보장하는 성과 자료는 아닙니다.</p>
+    </div>
+  </section>
+
+  <section class="applications" aria-labelledby="applications-heading">
+    <div class="container">
+      <div class="section-heading">
+        <h2 id="applications-heading">필요한 디자인 업무에서<br>시작하세요.</h2>
+        <p>새로운 방향을 기획할 때도, 기존 결과물을 다듬을 때도.<br>목표와 기존 자료를 바탕으로 필요한 작업과 결과물 형식을 정합니다.</p>
+      </div>
+      <ul class="application-list">
+        <li class="application-row"><h3>브랜드</h3><p class="application-request">브랜드의 방향과 시각 언어를 정할 때</p><p class="application-output"><strong>결과물 예시</strong>브랜드 콘셉트, 컬러·타이포그래피, 적용 가이드</p></li>
+        <li class="application-row"><h3>그래픽</h3><p class="application-request">캠페인의 메시지를 시각물로 만들 때</p><p class="application-output"><strong>결과물 예시</strong>키비주얼, 배너·포스터, 제작 명세</p></li>
+        <li class="application-row"><h3>UX/UI</h3><p class="application-request">화면을 설계하거나 사용 흐름을 개선할 때</p><p class="application-output"><strong>결과물 예시</strong>화면 구조, 프로토타입, 개선·검수 보고</p></li>
+        <li class="application-row"><h3>영상</h3><p class="application-request">영상의 구성과 장면별 연출을 기획할 때</p><p class="application-output"><strong>결과물 예시</strong>스토리보드, 장면·모션 명세, 제작 프롬프트</p></li>
+      </ul>
+      <p class="application-note">요청한 형식과 현재 작업 환경에 맞춰 제작합니다. 문서·프롬프트와 실제 이미지·영상·실행 화면의 제작 여부를 구분해 안내합니다.</p>
+    </div>
+  </section>
+
+  <section id="workflow" class="workflow" aria-labelledby="workflow-heading">
+    <div class="container">
+      <div class="workflow-intro">
+        <h2 id="workflow-heading">새로 만들기와 기존 개선.<br>상황에 맞게 요청하세요.</h2>
+        <p>대상, 목표, 유지할 조건을 알려주세요. 기존 자료에서 확인되는 내용과 이미 정한 방향은 이어서 사용합니다.</p>
+      </div>
+      <div class="workflow-grid">
+        <article class="workflow-item" aria-labelledby="new-heading">
+          <h3 id="new-heading">새로운 디자인을 만들 때</h3>
+          <p>아이디어를 구체화하고, 필요한 근거와 방향을 정해 결과물로 만듭니다.</p>
+          <dl class="command-pair"><dt>Claude Code</dt><dd><code>/zhuzh:design</code></dd><dt>Codex</dt><dd><code>$zhuzh:design</code></dd></dl>
+          <blockquote class="request-example"><span>이렇게 요청하세요</span>협업툴 소개 페이지를 만들어줘. 대상은 도입을 검토하는 IT 팀장이고, 목표는 도입 문의야. 기존 브랜드 가이드를 유지하고 모바일도 함께 설계해줘.</blockquote>
+          <p class="workflow-result"><strong>이어지는 작업</strong> 필요한 의도 확인 → 방향 설정 → 제작 → 최종 검수</p>
+        </article>
+        <article class="workflow-item" aria-labelledby="redesign-heading">
+          <h3 id="redesign-heading">기존 디자인을 개선할 때</h3>
+          <p>현재 결과물에서 문제를 확인하고, 유지할 자산과 합의한 수정 범위 안에서 개선합니다.</p>
+          <dl class="command-pair"><dt>Claude Code</dt><dd><code>/zhuzh:redesign</code></dd><dt>Codex</dt><dd><code>$zhuzh:redesign</code></dd></dl>
+          <blockquote class="request-example"><span>이렇게 요청하세요</span>이 신청 현황 화면을 개선해줘. 밝은 바탕에서 조회 조건과 진행 목록이 구분되도록 정리하고 싶어. 기존 조회 기능과 신청 정보는 유지해줘.</blockquote>
+          <p class="workflow-result"><strong>이어지는 작업</strong> 기존 화면 진단 → 수정 범위 확인 → 개선 → 변경 전후 검수</p>
+        </article>
+      </div>
+      <details class="workflow-detail">
+        <summary>수정하지 않고 점검 결과만 받을 수도 있나요?</summary>
+        <p>네. 개선 명령에 “점검만. 고치지 말고 문제를 정리해줘”라고 적어주세요. 화면 URL이나 파일, 확인할 기기와 사용 흐름을 함께 알려주면 해당 범위의 진단 보고로 마칩니다. 실제 조작 검증은 사용 가능한 브라우저 실행 환경에서 진행하며, 확인하지 못한 부분은 별도로 표시합니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="install" class="installation" aria-labelledby="install-heading">
+    <div class="container installation-grid">
+      <div class="installation-intro">
+        <h2 id="install-heading">사용하는 도구에 설치하고,<br>첫 작업을 시작하세요.</h2>
+        <p>Claude Code와 Codex를 지원합니다.<br>사용하는 도구를 선택한 뒤, 설치 명령 두 줄을 차례로 실행하세요.</p>
+        <a class="text-link" href="https://github.com/rnqhstmd/zhuzh/blob/main/docs/codex-skill-maintenance.md" target="_blank" rel="noopener">설치·유지보수 안내<svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      </div>
+      <div class="install">
+        <!-- Both panels are visible by default. JavaScript enhances them into tabs. -->
+        <div class="install-hosts" data-install-tabs hidden>
+          <button id="host-tab-claude" class="host-tab" type="button" data-install-host="claude">Claude Code</button>
+          <button id="host-tab-codex" class="host-tab" type="button" data-install-host="codex">Codex</button>
+        </div>
+        <section id="install-claude" class="install-panel" aria-labelledby="install-claude-heading" data-install-panel="claude">
+          <h3 id="install-claude-heading">Claude Code에 설치</h3>
+          <div class="code-block"><p class="code-label">Claude Code에서 차례로 실행</p><pre class="code-lines"><code data-host="claude">/plugin marketplace add rnqhstmd/zhuzh
+/plugin install zhuzh@zhuzh</code></pre></div>
+          <div class="install-actions"><button class="copy-button" type="button" data-copy="claude" hidden><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M3 11H2V2h9v1" stroke="currentColor" stroke-width="1.2"/></svg><span>설치 명령 복사</span></button><p id="copy-status-claude" class="copy-status" role="status" aria-live="polite" aria-atomic="true"></p></div>
+          <p class="host-instruction">설치 후 Claude Code를 재시작하고,<br><code>/zhuzh:design</code> 또는 <code>/zhuzh:redesign</code> 뒤에 요청을 적으세요.</p>
+        </section>
+        <section id="install-codex" class="install-panel" aria-labelledby="install-codex-heading" data-install-panel="codex">
+          <h3 id="install-codex-heading">Codex에 설치</h3>
+          <div class="code-block"><p class="code-label">터미널에서 차례로 실행</p><pre class="code-lines"><code data-host="codex">codex plugin marketplace add rnqhstmd/zhuzh
+codex plugin add zhuzh@zhuzh</code></pre></div>
+          <div class="install-actions"><button class="copy-button" type="button" data-copy="codex" hidden><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M3 11H2V2h9v1" stroke="currentColor" stroke-width="1.2"/></svg><span>설치 명령 복사</span></button><p id="copy-status-codex" class="copy-status" role="status" aria-live="polite" aria-atomic="true"></p></div>
+          <p class="host-instruction">설치 후 새 Codex 대화에서<br><code>$zhuzh:design</code> 또는 <code>$zhuzh:redesign</code> 뒤에 요청을 적으세요.</p>
+        </section>
+        <p class="copy-help" id="copy-help">복사가 되지 않으면 위 명령을 직접 선택해 복사하세요. 자동 복사는 HTTPS와 클립보드 권한이 필요할 수 있습니다.</p>
+        <noscript><p class="no-script">사용하는 도구의 설치 명령을 직접 선택해 복사하세요.</p></noscript>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><a class="wordmark" href="#main">zhuzh</a><p class="footer-caption">브랜드 · 그래픽 · UX/UI · 영상의 디자인 워크플로</p></div>
+    <nav class="footer-links" aria-label="관련 문서"><a href="https://github.com/rnqhstmd/zhuzh" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/rnqhstmd/zhuzh#readme" target="_blank" rel="noopener">전체 사용 안내 ↗</a><a href="https://github.com/rnqhstmd/zhuzh/blob/main/docs/codex-skill-maintenance.md" target="_blank" rel="noopener">설치·유지보수 ↗</a></nav>
+  </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+  var install = document.querySelector('.install');
+  var tabList = install.querySelector('[data-install-tabs]');
+  var tabs = Array.prototype.slice.call(tabList.querySelectorAll('[data-install-host]'));
+  var panels = Array.prototype.slice.call(install.querySelectorAll('[data-install-panel]'));
+
+  function selectHost(index, moveFocus) {
+    tabs.forEach(function (tab, i) {
+      var selected = i === index;
+      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+      tab.tabIndex = selected ? 0 : -1;
+      panels[i].hidden = !selected;
+    });
+    if (moveFocus) { tabs[index].focus(); }
+  }
+
+  tabList.setAttribute('role', 'tablist');
+  tabList.setAttribute('aria-label', '설치할 도구 선택');
+  tabs.forEach(function (tab, index) {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panels[index].id);
+    panels[index].setAttribute('role', 'tabpanel');
+    panels[index].setAttribute('aria-labelledby', tab.id);
+    panels[index].tabIndex = 0;
+    tab.addEventListener('click', function () { selectHost(index, false); });
+    tab.addEventListener('keydown', function (event) {
+      var next = null;
+      if (event.key === 'ArrowRight') { next = (index + 1) % tabs.length; }
+      if (event.key === 'ArrowLeft') { next = (index - 1 + tabs.length) % tabs.length; }
+      if (event.key === 'Home') { next = 0; }
+      if (event.key === 'End') { next = tabs.length - 1; }
+      if (next !== null) { event.preventDefault(); selectHost(next, true); }
+    });
+  });
+  selectHost(0, false);
+  tabList.hidden = false;
+
+  function fallbackCopy(value) {
+    var originalFocus = document.activeElement;
+    var selection = document.getSelection();
+    var ranges = [];
+    if (selection) {
+      for (var i = 0; i < selection.rangeCount; i++) { ranges.push(selection.getRangeAt(i).cloneRange()); }
+    }
+    var field = document.createElement('textarea');
+    field.value = value;
+    field.setAttribute('readonly', '');
+    field.setAttribute('aria-hidden', 'true');
+    field.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0;font-size:16px;';
+    document.body.appendChild(field);
+    var copied = false;
+    try {
+      field.focus({ preventScroll: true });
+      field.select();
+      field.setSelectionRange(0, value.length);
+      copied = document.execCommand('copy');
+    } catch (error) {
+      copied = false;
+    } finally {
+      field.remove();
+      if (selection) {
+        selection.removeAllRanges();
+        ranges.forEach(function (range) { selection.addRange(range); });
+      }
+      if (originalFocus && originalFocus.isConnected) { originalFocus.focus({ preventScroll: true }); }
+    }
+    return copied;
+  }
+
+  install.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.hidden = false;
+    button.setAttribute('aria-describedby', 'copy-help');
+    var host = button.getAttribute('data-copy');
+    var hostName = host === 'claude' ? 'Claude Code' : 'Codex';
+    button.setAttribute('aria-label', hostName + ' 설치 명령 복사');
+    var copyPending = false;
+    button.addEventListener('click', function () {
+      if (copyPending) { return; }
+      var status = document.getElementById('copy-status-' + host);
+      var code = install.querySelector('[data-host="' + host + '"]');
+      var value = code.textContent.trim();
+      var label = button.querySelector('span');
+      var finished = false;
+      copyPending = true;
+      button.setAttribute('aria-busy', 'true');
+      status.textContent = '설치 명령을 복사하는 중입니다.';
+      function finish(ok) {
+        if (finished) { return; }
+        finished = true;
+        copyPending = false;
+        button.removeAttribute('aria-busy');
+        label.textContent = ok ? '복사 완료' : '다시 복사';
+        status.textContent = ok ? hostName + ' 설치 명령 두 줄을 복사했습니다.' : '복사하지 못했습니다. 위 명령을 직접 선택해 복사하세요.';
+        window.clearTimeout(button.copyReset);
+        button.copyReset = window.setTimeout(function () { label.textContent = '설치 명령 복사'; }, 3000);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          navigator.clipboard.writeText(value).then(function () { finish(true); }, function () { finish(fallbackCopy(value)); });
+        } catch (error) { finish(fallbackCopy(value)); }
+      } else { finish(fallbackCopy(value)); }
+    });
+  });
+}());
+</script>
+</body>
+</html>
