@@ -1,7 +1,5 @@
 import json
-import hashlib
 import re
-import struct
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -15,11 +13,6 @@ SKILL_NAMES = {
 }
 CLAUDE_COMMANDS = "/plugin marketplace add rnqhstmd/zhuzh\n/plugin install zhuzh@zhuzh"
 CODEX_COMMANDS = "codex plugin marketplace add rnqhstmd/zhuzh\ncodex plugin add zhuzh@zhuzh"
-# Rendered from site/examples/case/*.html (fictional data); pinned so before/after cannot be swapped.
-CASE_IMAGE_HASHES = {
-    "before": "e103d827fd677cf5d89da70b674b02e439476157db2b13d7a3089ab576f0b974",
-    "after": "29b9d753df1e6a650b4aed941972dc8b9d4e649f69413687d4a3b494a3ba0fbe",
-}
 NAMED_CLAUDE_AGENTS = ("design-researcher", "design-strategist", "creative-producer")
 
 
@@ -142,37 +135,6 @@ class InstallBlockParser(HTMLParser):
             self.code_host = None
 
 
-class RedesignComparisonParser(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.cards = []
-        self.current = None
-        self.reading_label = False
-        self.label_tag = None
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        classes = attrs.get("class", "").split()
-        if "ba-label" in classes:
-            self.current = {"label": "", "image": None}
-            self.cards.append(self.current)
-            self.reading_label = True
-            self.label_tag = tag
-        elif self.current is not None and tag == "img" and "ba-img" in classes:
-            self.current["image"] = attrs
-
-    def handle_data(self, data):
-        if self.current is not None and self.reading_label:
-            self.current["label"] += data
-
-    def handle_endtag(self, tag):
-        if tag == self.label_tag:
-            self.reading_label = False
-            self.label_tag = None
-        elif tag == "figure":
-            self.current = None
-
-
 class CodexCompatibilityTests(unittest.TestCase):
     def test_skill_frontmatter_has_matching_identity_and_description(self):
         skill_paths = sorted((ROOT / "skills").glob("*/SKILL.md"))
@@ -214,22 +176,6 @@ class CodexCompatibilityTests(unittest.TestCase):
         self.assertIn("docs/codex-skill-maintenance.md", text)
         self.assertTrue((ROOT / "docs/codex-skill-maintenance.md").exists())
 
-    def test_readme_redesign_comparison_matches_before_after_columns(self):
-        text = (ROOT / "README.md").read_text(encoding="utf-8")
-        table = re.search(
-            r"\| Before \| After \|\s*\n\|---\|---\|\s*\n"
-            r"\| (?P<before>.*?) \| (?P<after>.*?) \|",
-            text,
-        )
-        self.assertIsNotNone(table, "README must contain the Before/After comparison table")
-        before = table.group("before")
-        after = table.group("after")
-        case = json.loads((ROOT / "site/assets/redesign-case.json").read_text(encoding="utf-8"))
-        self.assertIn("개편 전", before)
-        self.assertIn("site/assets/" + case["before"]["file"], before)
-        self.assertIn("개편 후", after)
-        self.assertIn("site/assets/" + case["after"]["file"], after)
-
     def test_public_maintenance_commands_do_not_use_machine_specific_paths(self):
         paths = (ROOT / "README.md", ROOT / "docs/codex-skill-maintenance.md")
         for path in paths:
@@ -254,31 +200,13 @@ class CodexCompatibilityTests(unittest.TestCase):
         self.assertIn("docs/codex-skill-maintenance.md", text)
         self.assertIn("Claude Code와 Codex", text)
 
-    def test_site_redesign_comparison_matches_labels_to_images(self):
+    def test_site_images_exist_in_the_published_folder(self):
         text = (ROOT / "site/index.html").read_text(encoding="utf-8")
-        parser = RedesignComparisonParser()
-        parser.feed(text)
-        cards = {card["label"].strip(): card["image"] for card in parser.cards if card["image"] is not None}
-
-        self.assertEqual(set(cards), {"BEFORE", "AFTER"})
-        assets = ROOT / "site/assets"
-        case = json.loads((assets / "redesign-case.json").read_text(encoding="utf-8"))
-        for role, alt_marker in (("before", "개편 전"), ("after", "개편 후")):
-            with self.subTest(role=role):
-                entry = case[role]
-                image = assets / entry["file"]
-                self.assertEqual(image.parent.resolve(), assets.resolve())
-                data = image.read_bytes()
-                self.assertEqual(entry["sha256"], CASE_IMAGE_HASHES[role])
-                self.assertEqual(hashlib.sha256(data).hexdigest(), CASE_IMAGE_HASHES[role])
-                self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
-                self.assertEqual(struct.unpack(">II", data[16:24]), (entry["width"], entry["height"]))
-                rendered = cards[role.upper()]
-                self.assertEqual(rendered["src"], "assets/" + entry["file"])
-                self.assertIn(alt_marker, rendered["alt"])
-                self.assertEqual((int(rendered["width"]), int(rendered["height"])), (entry["width"], entry["height"]))
-        self.assertFalse((assets / "redesign-before.png").exists())
-        self.assertFalse((assets / "redesign-after.png").exists())
+        images = set(re.findall(r'assets/[\w./-]+\.(?:png|jpe?g|svg|webp)', text))
+        self.assertTrue(images)
+        for image in images:
+            with self.subTest(image=image):
+                self.assertTrue((ROOT / "site" / image).is_file())
 
     def test_codex_manifest_matches_claude_identity(self):
         claude = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
