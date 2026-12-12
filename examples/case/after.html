@@ -1,0 +1,20 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>수강 신청 현황 — 개편 후 (가상 데이터)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:1240px;height:940px;background:#fff;color:#16202c;font:15px/1.5 Pretendard,'Apple SD Gothic Neo',system-ui,sans-serif;padding:36px 48px;display:grid;grid-template-columns:170px 1fr;gap:28px;align-content:start}
+nav b{font-size:24px;font-weight:600;display:block;margin-bottom:26px}nav p{margin:0 0 14px;color:#4a5666}nav .on{color:#1f6f4a;font-weight:700}
+h1{margin:0;font-size:32px;font-weight:600;letter-spacing:-.02em}.sub{margin:6px 0 26px;color:#5b6777;font-size:14px}
+.f{background:#f2f5f9;padding:20px 24px;display:grid;grid-template-columns:repeat(3,1fr) 1.7fr auto;gap:14px;align-items:end}.f label{font-size:13px;color:#4a5666}.f i{display:flex;justify-content:space-between;font-style:normal;margin-top:6px;background:#fff;border:1px solid #c9d2dd;border-radius:4px;padding:9px 12px;color:#16202c;font-size:14px}.f .q{color:#5b6777}.f button{font:600 14px/1.5 inherit;font-family:inherit;background:#1f6f4a;color:#fff;border:0;border-radius:4px;padding:10px 22px;height:41px}
+.c{display:flex;justify-content:space-between;margin:28px 0 10px;font-size:14px}.c span{color:#9a3412}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;border-top:1px solid #16202c;border-bottom:1px solid #c9d2dd;padding:14px 12px;font-weight:600}td{border-bottom:1px solid #e4e9ef;padding:17px 12px}td:nth-child(-n+2){font-variant-numeric:tabular-nums}
+.p{display:inline-block;min-width:82px;text-align:center;border-radius:4px;padding:4px 10px;font-size:13px;background:#eef1f5;color:#3d4957}.w{background:#fdeee3;color:#9a3412;font-weight:600}.d{background:#e5f3ec;color:#1f6f4a}
+.pg{margin-top:26px;text-align:center;color:#5b6777;word-spacing:18px}.pg b{color:#16202c}
+</style>
+<nav><b>교육 신청</b><p class="on">신청 현황</p><p>과정 접수</p><p>수강 승인</p><p>일정 안내</p><p>수료 등록</p></nav>
+<main><h1>신청 현황</h1><p class="sub">신청별 현재 단계를 조회합니다. 이름과 숫자는 모두 가상 데이터입니다.</p>
+<div class="f"><label>방식<i>전체 <span>▾</span></i></label><label>단계<i>전체 <span>▾</span></i></label><label>과정<i>전체 <span>▾</span></i></label><label>검색어<i class="q">신청 번호 또는 신청자</i></label><button>조회</button></div>
+<div class="c"><b>총 200건</b><span>확인이 필요한 신청 12건</span></div>
+<table><thead><tr><th>신청일<th>신청 번호<th>과정<th>신청자<th>방식<th>단계</thead><tbody id="b"></tbody></table><p class="pg"><b>1</b> 2 3 4 5 ›</p></main>
+<script>
+const rows=[['2030-03-14','EX-0108','디자인 기초','신청자 A','온라인','w','승인 누락'],['2030-03-13','EX-0107','서비스 기획 입문','신청자 B','오프라인','','접수'],['2030-03-12','EX-0106','데이터 읽기','신청자 C','온라인','','일정 대기'],['2030-03-12','EX-0105','글쓰기 워크숍','신청자 D','온라인','','승인 대기'],['2030-03-11','EX-0104','디자인 기초','신청자 E','오프라인','','수강 중'],['2030-03-10','EX-0103','발표 연습','신청자 F','온라인','d','수료'],['2030-03-09','EX-0102','서비스 기획 입문','신청자 G','오프라인','w','정원 초과'],['2030-03-08','EX-0101','데이터 읽기','신청자 H','온라인','d','수료']];
+b.innerHTML=rows.map(r=>`<tr><td>${r[0]}<td>${r[1]}<td>${r[2]}<td>${r[3]}<td>${r[4]}<td><span class="p ${r[5]}">${r[6]}</span>`).join('')
+</script></html>
